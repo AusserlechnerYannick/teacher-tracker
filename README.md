@@ -115,3 +115,7 @@ A JDK and `zip` are needed as well. The small Java part in `packaging/android/ja
 The APK is signed with `~/.android/debug.keystore`. To use your own key, set `TEACHERTRACKER_KEYSTORE` and `TEACHERTRACKER_KEYSTORE_PASSWORD` (the key alias must be `androiddebugkey`). Android only installs an update that is signed with the same key as the installed app.
 
 Android stores saved credentials in its encrypted, Keystore-backed credential store.
+
+## Lizenz
+
+[MIT](LICENSE): Jeder darf den Code nutzen, ändern und weitergeben, solange der Lizenztext dabei bleibt. Ohne Gewähr.
