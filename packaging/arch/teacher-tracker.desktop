@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=TeacherTracker
+Comment=Stundenplan, Tests, Aufgaben und Noten aus WebUntis
+Exec=teacher-tracker
+Icon=teacher-tracker
+Terminal=false
+Categories=Education;
+StartupNotify=true

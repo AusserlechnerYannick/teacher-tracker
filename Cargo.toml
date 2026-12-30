@@ -1,0 +1,45 @@
+[package]
+name = "teacher-tracker"
+version = "0.3.0"
+edition = "2021"
+
+[lib]
+path = "src/main.rs"
+crate-type = ["cdylib"]
+test = false
+
+[dependencies]
+reqwest = { version = "0.12", default-features = false, features = ["blocking", "json", "rustls-tls"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+chrono = { version = "0.4", features = ["serde"] }
+base64 = "0.22"
+
+# glow (OpenGL) gibt es am iPhone nicht, dort zeichnet wgpu über Metal.
+[target.'cfg(not(target_os = "ios"))'.dependencies]
+eframe = { version = "0.29", features = ["android-native-activity"] }
+
+[target.'cfg(target_os = "ios")'.dependencies]
+eframe = { version = "0.29", default-features = false, features = ["default_fonts", "wgpu"] }
+keyring = { version = "3.6", default-features = false, features = ["apple-native"] }
+winit = { version = "0.30", default-features = false }
+objc2 = "0.5"
+objc2-foundation = { version = "0.2", features = ["NSGeometry"] }
+
+[dev-dependencies]
+image = { version = "0.25", default-features = false, features = ["png"] }
+
+[target.'cfg(target_os = "linux")'.dependencies]
+keyring = { version = "3.6", default-features = false, features = ["linux-native-sync-persistent", "crypto-rust"] }
+
+[target.'cfg(target_os = "windows")'.dependencies]
+keyring = { version = "3.6", default-features = false, features = ["windows-native"] }
+
+[target.'cfg(target_os = "android")'.dependencies]
+android-native-keyring-store = "1"
+keyring-core = "1.1"
+winit = { version = "0.30", default-features = false, features = ["android-native-activity"] }
+jni = "0.21"
+ndk-context = "0.1"
+android_logger = "0.14"
+log = "0.4"

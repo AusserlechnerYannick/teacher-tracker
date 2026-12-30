@@ -1,0 +1,8 @@
+[Unit]
+Description=TeacherTracker: Stundenplan, Tests und Aufgaben prüfen
+
+[Service]
+Type=oneshot
+ExecStart=%h/.local/bin/teacher-tracker --pruefen
+TimeoutStartSec=120
+Nice=10

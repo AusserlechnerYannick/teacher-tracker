@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- build.sh ergänzt versionCode und versionName. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="app.teachertracker">
+
+    <!-- Ab 35 zeichnet Android ungefragt unter Statusleiste und Tastatur, ohne deren Größe zu melden. -->
+    <uses-sdk android:minSdkVersion="26" android:targetSdkVersion="34" />
+
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <!-- Erinnerungen auf die Minute genau -->
+    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" android:maxSdkVersion="32" />
+    <uses-permission android:name="android.permission.USE_EXACT_ALARM" />
+
+    <application
+        android:label="TeacherTracker"
+        android:icon="@mipmap/ic_launcher"
+        android:theme="@style/TeacherTracker"
+        android:allowBackup="false"
+        android:extractNativeLibs="false"
+        android:usesCleartextTraffic="false">
+
+        <!-- Fehlt bei configChanges etwas, startet Android die App bei dieser Änderung (Drehen,
+             Dunkelmodus, Schriftgröße …) neu. Damit kommt winit nicht zurecht: Sie bliebe hängen. -->
+        <activity
+            android:name=".Haupt"
+            android:exported="true"
+            android:launchMode="singleTask"
+            android:configChanges="mcc|mnc|locale|touchscreen|keyboard|keyboardHidden|navigation|screenLayout|fontScale|uiMode|orientation|density|screenSize|smallestScreenSize|layoutDirection|colorMode|fontWeightAdjustment">
+            <meta-data android:name="android.app.lib_name" android:value="teacher_tracker" />
+        </activity>
+
+        <!-- So hieß der Startpunkt bis Version 0.2. Mit einem anderen Namen verschwände das
+             Symbol beim Update vom Startbildschirm. -->
+        <activity-alias
+            android:name="android.app.NativeActivity"
+            android:targetActivity=".Haupt"
+            android:exported="true">
+            <!-- NativeActivity sucht die Angabe beim aufgerufenen Namen, also auch hier nötig. -->
+            <meta-data android:name="android.app.lib_name" android:value="teacher_tracker" />
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <!-- Eigener Prozess: Der Rust-Teil darf Android je Prozess nur einmal einrichten. -->
+        <service
+            android:name=".Dienst"
+            android:exported="false"
+            android:permission="android.permission.BIND_JOB_SERVICE"
+            android:process=":pruefung" />
+        <receiver
+            android:name=".Wecker"
+            android:exported="false"
+            android:process=":pruefung">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+            </intent-filter>
+        </receiver>
+    </application>
+</manifest>

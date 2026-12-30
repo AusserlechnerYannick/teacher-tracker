@@ -1,0 +1,17 @@
+[Unit]
+Description=TeacherTracker alle 30 Minuten zwischen 5:30 und 21:30 Uhr prüfen
+# Erst mit der Desktop-Sitzung, vorher gibt es weder Schlüsselbund noch Meldungen.
+PartOf=graphical-session.target
+After=graphical-session.target
+
+[Timer]
+# Stellt nach dem Anmelden auch den Wecker für die nächste Erinnerung wieder.
+OnActiveSec=60
+OnCalendar=*-*-* 05:30
+OnCalendar=*-*-* 06..21:00/30
+# Holt nach dem Einschalten oder Aufwecken eine verpasste Prüfung nach.
+Persistent=true
+RandomizedDelaySec=60
+
+[Install]
+WantedBy=graphical-session.target
